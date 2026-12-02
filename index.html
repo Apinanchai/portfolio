@@ -8,7 +8,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Apinanchai Yooyativong — Developer Portfolio">
 <meta property="og:description" content="Full-stack web, Flutter apps and computer vision. Two internships, two international conference talks, one IEEE paper.">
-<meta property="og:image" content="images/og-cover.jpg">
+<meta property="og:url" content="https://apinanchai.vercel.app/">
+<meta property="og:image" content="https://apinanchai.vercel.app/images/og-cover.jpg">
+<link rel="canonical" href="https://apinanchai.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D1626'/%3E%3Crect x='12' y='12' width='40' height='40' fill='none' stroke='%23F4B740' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' fill='%23E8EDF5' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +224,11 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 48px}
 .work-card p{color:var(--muted);margin-top:6px;font-size:15.5px}
 .work-card .meter{margin-top:18px;padding:16px;background:var(--panel-2)}
 .proj-shots .shots-row:first-child{margin-top:0}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:stretch}
+.proj .media{height:260px;overflow:hidden;background:var(--panel-2)}
+.proj .media img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.proj .media.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.proj .kind{color:var(--amber);font-weight:500;font-size:14px;margin:0 0 2px}
 /* responsive */
 @media (max-width:900px){
   .nav a{display:none}
@@ -237,6 +244,7 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 48px}
   .app{grid-template-columns:1fr}
   .app .phones{order:-1}
   .talk-photos img{height:110px}
+  .proj .media{height:220px}
   .paper{grid-template-columns:1fr;gap:8px}
   .paper .status{justify-self:start}
   .skills{grid-template-columns:1fr 1fr}
@@ -454,13 +462,14 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 48px}
       <div class="body">
         <p class="kind"><span lang="en">Team project · project lead</span><span lang="th">โปรเจกต์กลุ่ม · หัวหน้าโปรเจกต์</span></p>
         <h3><span lang="en">Dom-kitchen recipe app</span><span lang="th">แอปแชร์สูตรอาหาร ครัวเด็กหอ</span></h3>
-        <p><span lang="en">A recipe app for students cooking in dorm rooms: find dishes by the equipment you have and your budget, then save or share your own.</span><span lang="th">แอปสูตรอาหารสำหรับเด็กหอ ค้นหาเมนูตามอุปกรณ์ที่มีในห้องและงบประมาณ บันทึกเมนูที่ชอบ และแชร์สูตรของตัวเองได้</span></p>
+        <p><span lang="en">A recipe app for students cooking in dorm rooms: find dishes by the equipment you have, compare them by cost, then save or share your own. Flutter app backed by the team's own REST API.</span><span lang="th">แอปสูตรอาหารสำหรับเด็กหอ ค้นหาเมนูตามอุปกรณ์ที่มีในห้อง เทียบตามราคา บันทึกเมนูที่ชอบ และแชร์สูตรของตัวเองได้ เป็นแอป Flutter ที่ทำงานกับ REST API ของทีม</span></p>
         <ul class="points">
-          <li><span lang="en">Filter by equipment (microwave, rice cooker) and price</span><span lang="th">กรองเมนูตามอุปกรณ์ เช่น ไมโครเวฟ หม้อหุงข้าว และตามราคา</span></li>
+          <li><span lang="en">Filter by equipment and category, sort by cost</span><span lang="th">กรองเมนูตามอุปกรณ์และหมวดหมู่ เรียงตามราคา</span></li>
           <li><span lang="en">Create, edit and publish recipes step by step</span><span lang="th">สร้าง แก้ไข และเผยแพร่สูตรทีละขั้น</span></li>
-          <li><span lang="en">Thai/English, light and dark themes, admin tools</span><span lang="th">ไทย/อังกฤษ โหมดสว่างและมืด และหน้าจัดการสำหรับแอดมิน</span></li>
+          <li><span lang="en">Node.js/Express API with JWT roles, argon2id and 250+ automated tests</span><span lang="th">API ด้วย Node.js/Express มีระบบสิทธิ์ด้วย JWT เข้ารหัสรหัสผ่านด้วย argon2id และมี automated test มากกว่า 250 เคส</span></li>
+          <li><span lang="en">Admin dashboard for recipes, users and reports</span><span lang="th">หน้าแอดมินจัดการสูตร ผู้ใช้ และรายงานปัญหา</span></li>
         </ul>
-        <ul class="stack"><li>Flutter</li><li>MySQL</li></ul>
+        <ul class="stack"><li>Flutter</li><li>Node.js</li><li>Express</li><li>MySQL</li><li>JWT</li><li>Jest</li></ul>
       </div>
       <div class="phones">
         <img src="images/dk-home.jpg" alt="Dom-kitchen home feed with equipment filters" loading="lazy">
@@ -470,25 +479,27 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 48px}
     </article>
     <div class="more">
       <article class="proj">
-        <img src="images/yourways-cover.jpg" alt="Your Ways game: the player outside the Your Way Company building at night" loading="lazy">
+        <div class="media"><img src="images/yourways-cover.jpg" alt="Your Ways game: the player outside the Your Way Company building at night" loading="lazy"></div>
         <div class="body">
+          <p class="kind"><span lang="en">Team of 6 · game</span><span lang="th">ทีม 6 คน · เกม</span></p>
           <h3>Your Ways</h3>
-          <p><span lang="en">A 2.5D game where you choose your own life path. Team of 6 — I built the branching choice system and tested gameplay.</span><span lang="th">เกม 2.5D ที่ผู้เล่นเลือกเส้นทางชีวิตเอง ทำกับทีม 6 คน ผมรับผิดชอบระบบทางเลือกและทดสอบเกม</span></p>
+          <p><span lang="en">A 2.5D game where you choose your own life path: work, study, shop and see where your choices lead. I built the branching choice system and tested gameplay.</span><span lang="th">เกม 2.5D ที่ผู้เล่นเลือกเส้นทางชีวิตเอง ทั้งทำงาน เรียน และซื้อของ แล้วดูว่าทางเลือกพาไปทางไหน ผมรับผิดชอบระบบทางเลือกและทดสอบเกม</span></p>
           <ul class="stack"><li>Unreal Engine 5</li></ul>
         </div>
       </article>
-      <div class="proj stackcol">
-        <div>
-          <h3><span lang="en">Robotics exchange, Japan</span><span lang="th">แลกเปลี่ยนด้านหุ่นยนต์ ญี่ปุ่น</span></h3>
-          <p><span lang="en">Represented the university and built a robot car that writes letters on command.</span><span lang="th">เป็นตัวแทนมหาวิทยาลัย สร้างรถหุ่นยนต์ที่เขียนตัวอักษรตามโจทย์</span></p>
-          <ul class="stack"><li>LEGO EV3</li></ul>
+      <article class="proj">
+        <div class="media trio">
+          <img src="images/sakura-robot.jpg" alt="The LEGO EV3 robot car with its sensor" loading="lazy">
+          <img src="images/sakura-coding.jpg" alt="Programming the EV3 car on a laptop in the Gunma University lab" loading="lazy">
+          <img src="images/sakura-holding.jpg" alt="Holding the finished robot car" loading="lazy">
         </div>
-        <div>
-          <h3><span lang="en">To-Do List web app</span><span lang="th">เว็บแอป To-Do List</span></h3>
-          <p><span lang="en">Task management web app.</span><span lang="th">เว็บแอปจัดการงาน</span></p>
-          <ul class="stack"><li>JavaScript</li></ul>
+        <div class="body">
+          <p class="kind"><span lang="en">Sakura Science Exchange · Gunma University, Japan</span><span lang="th">Sakura Science Exchange · มหาวิทยาลัยกุนมะ ญี่ปุ่น</span></p>
+          <h3><span lang="en">Line-following robot car</span><span lang="th">รถหุ่นยนต์วิ่งตามเส้น</span></h3>
+          <p><span lang="en">Built and programmed a LEGO EV3 car in a university robotics lab. It reads a sensor, decides which way to turn and follows a course shaped like the word すし. Tested and tuned run after run until the final demo.</span><span lang="th">ประกอบและเขียนโปรแกรมรถ LEGO EV3 ในห้องแล็บหุ่นยนต์ของมหาวิทยาลัย รถอ่านค่าเซนเซอร์ ตัดสินใจเลี้ยวซ้ายหรือขวา แล้ววิ่งตามเส้นที่เป็นรูปคำว่า すし ทดสอบและปรับแก้หลายรอบจนถึงวันสาธิต</span></p>
+          <ul class="stack"><li>LEGO EV3</li><li><span lang="en">Sensors</span><span lang="th">เซนเซอร์</span></li><li><span lang="en">Block programming</span><span lang="th">Block programming</span></li></ul>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
@@ -509,8 +520,8 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 48px}
       <article class="award">
         <img src="images/robot-japan-2.jpg" alt="Receiving a certificate during the robotics exchange in Japan" loading="lazy">
         <div class="body">
-          <h3><span lang="en">University representative, Japan</span><span lang="th">ตัวแทนมหาวิทยาลัย ไปแลกเปลี่ยนที่ญี่ปุ่น</span></h3>
-          <p><span lang="en">Selected to join a robotics knowledge exchange and build a robot car with Japanese students.</span><span lang="th">ได้รับเลือกไปแลกเปลี่ยนความรู้ด้านหุ่นยนต์ และสร้างรถหุ่นยนต์ร่วมกับนักศึกษาญี่ปุ่น</span></p>
+          <h3><span lang="en">Sakura Science Exchange Program 2026, Japan</span><span lang="th">โครงการ Sakura Science Exchange 2026 ญี่ปุ่น</span></h3>
+          <p><span lang="en">Selected to represent the university on a one-week JST exchange at Gunma University, Kiryu. Completed the robotics workshop and received a certificate of achievement.</span><span lang="th">ได้รับเลือกเป็นตัวแทนมหาวิทยาลัย ไปแลกเปลี่ยน 1 สัปดาห์ในโครงการของ JST ที่มหาวิทยาลัยกุนมะ เมืองคิริว ผ่าน workshop หุ่นยนต์และได้รับใบประกาศ</span></p>
         </div>
       </article>
     </div>
