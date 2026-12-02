@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apinanchai Yooyativong — Computer Engineering Student & Developer</title>
+<meta name="description" content="Computer Engineering student at Mae Fah Luang University. Full-stack web, Flutter apps and computer vision. Two internships, two international conference talks, one IEEE paper.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apinanchai Yooyativong — Developer Portfolio">
+<meta property="og:description" content="Full-stack web, Flutter apps and computer vision. Two internships, two international conference talks, one IEEE paper.">
+<meta property="og:image" content="images/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D1626'/%3E%3Crect x='12' y='12' width='40' height='40' fill='none' stroke='%23F4B740' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' fill='%23E8EDF5' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0D1626; --panel:#142139; --panel-2:#1A2945; --rule:#263654;
+  --text:#E8EDF5; --muted:#97A6BF; --amber:#F4B740; --amber-dim:#F4B74033;
+  --radius:10px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* language switch */
+[data-lang="en"] [lang="th"]{display:none!important}
+[data-lang="th"] [lang="en"]{display:none!important}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(13,22,38,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-weight:400}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{text-decoration:none;color:var(--muted);font-size:15px}
+.nav a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:500;padding:5px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
+
+/* hero */
+.hero{padding:88px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,76px);line-height:1.02;font-weight:700;letter-spacing:-.025em}
+.hero .role{margin-top:18px;font-size:clamp(19px,2.2vw,23px);font-weight:500;color:var(--text)}
+.hero .intro{margin-top:16px;max-width:56ch;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--rule)}
+.btn.primary{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.btn:hover{border-color:var(--amber)}
+.btn.primary:hover{filter:brightness(1.07)}
+
+/* detection-box photo */
+.detect{position:relative;justify-self:center;width:min(360px,100%)}
+.detect img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius);filter:saturate(.92)}
+.box{position:absolute;border:2px solid var(--amber);border-radius:3px}
+.box .tag{position:absolute;left:-2px;top:-26px;background:var(--amber);color:var(--ink);font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:3px 3px 3px 0;white-space:nowrap}
+.box.b1{left:22%;top:6%;width:56%;height:44%}
+.box.b2{left:6%;top:46%;width:88%;height:50%;border-color:#7FB2FF}
+.box.b2 .tag{background:#7FB2FF}
+.box.b3{right:-14px;bottom:-14px;width:44%;height:24%;border-style:dashed;border-color:var(--muted)}
+.box.b3 .tag{background:var(--panel-2);color:var(--muted);top:auto;bottom:-26px;border-radius:0 3px 3px 3px}
+@media (prefers-reduced-motion:no-preference){
+  .box{clip-path:inset(0 100% 100% 0);animation:draw .7s cubic-bezier(.6,0,.2,1) forwards}
+  .box.b1{animation-delay:.35s}.box.b2{animation-delay:.7s}.box.b3{animation-delay:1.05s}
+  @keyframes draw{to{clip-path:inset(-40px -40px -40px -40px)}}
+}
+
+/* proof strip */
+.proof{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.proof li{padding:22px 20px;border-left:1px solid var(--rule)}
+.proof li:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font-size:19px;font-weight:700}
+.proof span{color:var(--muted);font-size:14.5px}
+
+/* sections */
+section.block{padding:96px 0 24px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:36px}
+.head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.head p{color:var(--muted);max-width:46ch;font-size:15.5px}
+
+/* timeline */
+.timeline{position:relative;padding-left:28px;border-left:2px solid var(--rule)}
+.job{position:relative;padding-bottom:56px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-36px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--amber)}
+.job .when{color:var(--amber);font-weight:500;font-size:15px}
+.job h3{font-size:24px;font-weight:700;line-height:1.3;margin-top:2px}
+.job .org{color:var(--muted)}
+.job-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin-top:20px;align-items:start}
+.work{display:grid;gap:18px}
+.work article{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:20px 22px}
+.work h4{font-size:18px;font-weight:700}
+.work h4 small{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+.work p{color:var(--muted);margin-top:6px;font-size:15.5px;max-width:62ch}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stack li{list-style:none;font-size:13px;color:var(--text);background:var(--panel-2);border:1px solid var(--rule);padding:2px 10px;border-radius:999px}
+
+/* meter illustration */
+.meter{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:22px}
+.meter .face{background:#0A111E;border-radius:8px;padding:26px 16px 18px;display:flex;justify-content:center;gap:8px;position:relative}
+.meter .d{position:relative;width:42px;height:58px;background:#E8EDF5;color:#0A111E;font-size:34px;font-weight:700;display:grid;place-items:center;border-radius:4px}
+.meter .d::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;bottom:-2px;border:2px solid var(--amber);border-radius:4px}
+.meter .d::before{content:attr(data-c);position:absolute;top:-21px;left:-2px;font-size:10.5px;line-height:1;font-weight:700;background:var(--amber);color:var(--ink);padding:2px 4px;border-radius:2px}
+.meter .d.r::after,.meter .d.r::before{border-color:#7FB2FF;background:#7FB2FF}
+.meter .d.r::after{background:none}
+.meter figcaption{color:var(--muted);font-size:14px;margin-top:14px}
+.meter .out{margin-top:14px;display:flex;justify-content:space-between;font-size:14px;border-top:1px dashed var(--rule);padding-top:12px}
+.meter .out b{color:var(--amber)}
+
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo-pair img{border-radius:var(--radius);aspect-ratio:3/4;object-fit:cover}
+.photo-pair figcaption{grid-column:1/-1;color:var(--muted);font-size:14px}
+
+/* research */
+.papers{display:grid;gap:16px}
+.paper{display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:start;padding:24px 0;border-top:1px solid var(--rule)}
+.paper:last-child{border-bottom:1px solid var(--rule)}
+.paper .venue{font-weight:700;color:var(--amber)}
+.paper .venue small{display:block;color:var(--muted);font-weight:400;font-size:14px}
+.paper h3{font-size:19px;font-weight:500;line-height:1.4;max-width:58ch}
+.paper p{color:var(--muted);font-size:15px;margin-top:6px}
+.status{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.status.pub{border-color:var(--amber);color:var(--amber);text-decoration:none}
+
+/* projects */
+.feature{display:grid;grid-template-columns:1.35fr 1fr;gap:0;background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.feature .shots{position:relative;background:#F7EFE3;min-height:380px}
+.feature .shots img{position:absolute;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.feature .shots .s1{left:6%;top:8%;width:74%}
+.feature .shots .s2{right:5%;bottom:7%;width:46%}
+.feature .body{padding:32px}
+.feature .kind{color:var(--amber);font-weight:500;font-size:15px}
+.feature h3{font-size:28px;font-weight:700;line-height:1.2;margin-top:4px}
+.feature p{color:var(--muted);margin-top:12px}
+.feature ul.points{margin-top:14px;padding-left:18px;color:var(--text);font-size:15.5px}
+.feature ul.points li{margin-top:4px}
+.feature .cta{margin-top:22px}
+
+.more{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px;align-items:start}
+.proj{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.proj img{aspect-ratio:16/7;object-fit:cover;width:100%}
+.proj .body{padding:22px}
+.proj h3{font-size:20px;font-weight:700}
+.proj p{color:var(--muted);font-size:15.5px;margin-top:6px}
+.proj.stackcol{display:grid;gap:20px;background:none;border:0}
+.proj.stackcol>div{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:22px}
+.proj.stackcol h3{font-size:19px}
+
+/* awards */
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.award{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+.award img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.award .body{padding:20px 22px}
+.award h3{font-size:19px;font-weight:700;line-height:1.35}
+.award p{color:var(--muted);font-size:15px;margin-top:6px}
+.lead-list{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lead-list div{border-top:2px solid var(--amber);padding-top:14px}
+.lead-list h3{font-size:18px;font-weight:700}
+.lead-list p{color:var(--muted);font-size:15px;margin-top:4px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.skills h3{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:10px}
+.skills ul{list-style:none}
+.skills li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:16px}
+
+/* services + contact */
+.service{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--rule);border-radius:14px;padding:40px}
+.service h2{font-size:clamp(26px,3vw,34px);line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.service p{color:var(--muted);margin-top:12px}
+.service ul{list-style:none;display:grid;gap:12px}
+.service li{padding-left:28px;position:relative}
+.service li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border:2px solid var(--amber);border-radius:2px}
+.contact{padding:96px 0 64px}
+.contact h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:18ch}
+.contact .links{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid var(--rule)}
+.contact .links a{padding:20px 16px 20px 0;text-decoration:none;border-bottom:1px solid var(--rule)}
+.contact .links small{display:block;color:var(--muted);font-size:14px}
+.contact .links b{font-weight:500;font-size:16px;word-break:break-all}
+.contact .links a:hover b{color:var(--amber)}
+footer{color:var(--muted);font-size:14px;padding:32px 0 48px}
+
+
+/* screenshots inside work cards */
+.shots-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:16px}
+.shots-row a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+.shots-row img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top left}
+.shots-row a:hover{border-color:var(--amber)}
+.shots-row.main img{aspect-ratio:auto;object-fit:contain}
+.shots-row.main+.shots-row{margin-top:10px}
+.shots-row.stacked{grid-template-columns:1fr}
+.shots-row.stacked img{aspect-ratio:auto;object-fit:contain}
+.shot-note{color:var(--muted);font-size:13px;margin-top:8px}
+/* talk photos */
+.talk-photos{display:flex;gap:10px;margin-top:14px}
+.talk-photos img{height:150px;width:auto;max-width:48%;object-fit:cover;border-radius:8px}
+/* app screens */
+.app{display:grid;grid-template-columns:1fr 1.3fr;gap:0;background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:20px}
+.app .body{padding:32px}
+.app .kind{color:var(--amber);font-weight:500;font-size:15px}
+.app h3{font-size:26px;font-weight:700;line-height:1.2;margin-top:4px}
+.app p{color:var(--muted);margin-top:12px}
+.app ul.points{margin-top:14px;padding-left:18px;font-size:15.5px}
+.app ul.points li{margin-top:4px}
+.phones{display:flex;gap:16px;justify-content:center;align-items:flex-start;padding:32px 24px;background:#ECE4D8;overflow:hidden}
+.phones img{width:30%;max-width:190px;aspect-ratio:615/1240;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.phones img:nth-child(2){margin-top:28px}
+
+.proj-rows{display:grid;gap:24px;margin-top:20px}
+.proj-row{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}
+.work-card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:22px 24px}
+.work-card h4{font-size:18px;font-weight:700}
+.work-card h4 small{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+.work-card p{color:var(--muted);margin-top:6px;font-size:15.5px}
+.work-card .meter{margin-top:18px;padding:16px;background:var(--panel-2)}
+.proj-shots .shots-row:first-child{margin-top:0}
+/* responsive */
+@media (max-width:900px){
+  .nav a{display:none}
+  .hero{padding:56px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:56px}
+  .detect{width:min(300px,82%)}
+  .proof ul{grid-template-columns:1fr 1fr}
+  .proof li{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .proof li:nth-child(-n+2){border-top:0}
+  .head{flex-direction:column;gap:8px}
+  .proj-row,.job-grid,.feature,.more,.awards,.lead-list,.service{grid-template-columns:1fr}
+  .feature .shots{min-height:280px}
+  .app{grid-template-columns:1fr}
+  .app .phones{order:-1}
+  .talk-photos img{height:110px}
+  .paper{grid-template-columns:1fr;gap:8px}
+  .paper .status{justify-self:start}
+  .skills{grid-template-columns:1fr 1fr}
+  .contact .links{grid-template-columns:1fr 1fr}
+  .service{padding:28px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .skills,.contact .links{grid-template-columns:1fr}
+  .meter .d{width:34px;height:48px;font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Apinanchai <span>Yooyativong</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work"><span lang="en">Experience</span><span lang="th">ประสบการณ์</span></a>
+      <a href="#research"><span lang="en">Research</span><span lang="th">งานวิจัย</span></a>
+      <a href="#projects"><span lang="en">Projects</span><span lang="th">ผลงาน</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="th">ติดต่อ</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="th" aria-pressed="false">TH</button>
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Apinanchai<br>Yooyativong</h1>
+      <p class="role">
+        <span lang="en">Computer Engineering student who builds web apps, mobile apps and computer-vision tools.</span>
+        <span lang="th">นักศึกษาวิศวกรรมคอมพิวเตอร์ ที่สร้างเว็บแอป แอปมือถือ และระบบ computer vision ใช้งานได้จริง</span>
+      </p>
+      <p class="intro">
+        <span lang="en">Third year at Mae Fah Luang University, GPA 3.52. I've interned at Airports of Thailand and ALL Tech, presented two papers in English at international conferences, and build websites for small businesses on the side.</span>
+        <span lang="th">ปี 3 มหาวิทยาลัยแม่ฟ้าหลวง เกรดเฉลี่ย 3.52 ผ่านการฝึกงานที่ ท่าอากาศยานไทย (AOT) และ ALL Tech นำเสนองานวิจัยเป็นภาษาอังกฤษในงานประชุมวิชาการนานาชาติ 2 ครั้ง และรับทำเว็บไซต์ให้ธุรกิจขนาดเล็ก</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects"><span lang="en">See my work</span><span lang="th">ดูผลงาน</span></a>
+        <a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="th">ติดต่อผม</span></a>
+      </div>
+    </div>
+    <figure class="detect" aria-label="Portrait with object-detection style labels">
+      <img src="images/profile.jpg" alt="Portrait of Apinanchai Yooyativong" width="333" height="444">
+      <div class="box b1" aria-hidden="true"><span class="tag">engineer 0.97</span></div>
+      <div class="box b2" aria-hidden="true"><span class="tag">builder 0.94</span></div>
+      <div class="box b3" aria-hidden="true"><span class="tag">open to internship</span></div>
+    </figure>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap">
+    <ul>
+      <li><b><span lang="en">2 internships</span><span lang="th">ฝึกงาน 2 ที่</span></b><span><span lang="en">AOT · ALL Tech</span><span lang="th">AOT และ ALL Tech</span></span></li>
+      <li><b><span lang="en">2 conference talks</span><span lang="th">นำเสนองานวิจัย 2 ครั้ง</span></b><span><span lang="en">Osaka and Chiang Mai, in English</span><span lang="th">โอซาก้าและเชียงใหม่ เป็นภาษาอังกฤษ</span></span></li>
+      <li><b><span lang="en">1 IEEE paper</span><span lang="th">ตีพิมพ์ IEEE 1 เรื่อง</span></b><span>IEEE Xplore, 2026</span></li>
+      <li><b><span lang="en">3rd place</span><span lang="th">รางวัลที่ 3</span></b><span>Cybersecurity Tech Camp 2025</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2><span lang="en">Experience</span><span lang="th">ประสบการณ์ฝึกงาน</span></h2>
+    </div>
+
+    <div class="timeline">
+      <div class="job">
+        <p class="when"><span lang="en">May – Jul 2026</span><span lang="th">พ.ค. – ก.ค. 2026</span></p>
+        <h3><span lang="en">Intern, Maintenance Division</span><span lang="th">นักศึกษาฝึกงาน ส่วนซ่อมบำรุง</span></h3>
+        <p class="org"><span lang="en">Airports of Thailand (AOT), Chiang Rai International Airport</span><span lang="th">บริษัท ท่าอากาศยานไทย จำกัด (มหาชน) ท่าอากาศยานแม่ฟ้าหลวง เชียงราย</span></p>
+        <div class="proj-rows">
+          <div class="proj-row">
+            <article class="work-card">
+              <h4><span lang="en">Meter-reading web app</span><span lang="th">เว็บแอปอ่านมิเตอร์ไฟและน้ำ</span><small>prototype</small></h4>
+              <p>
+                <span lang="en">Staff photograph electricity and water meters on their phones. A YOLOv11 model I trained on a custom dataset finds the meter and reads each digit, and EasyOCR reads the house number. Readings are saved, searchable by house and month, and exported to Excel. Accuracy is still being improved before rollout.</span>
+                <span lang="th">เจ้าหน้าที่ถ่ายรูปมิเตอร์ด้วยมือถือ แล้วโมเดล YOLOv11 ที่ผมเทรนจาก dataset ที่ทำเอง จะหามิเตอร์และอ่านตัวเลขทีละหลัก ส่วน EasyOCR อ่านบ้านเลขที่ ข้อมูลถูกบันทึก ค้นหาตามบ้านและเดือนได้ และ export เป็น Excel ตอนนี้ยังปรับความแม่นยำก่อนใช้งานจริง</span>
+              </p>
+              <ul class="stack"><li>Python</li><li>FastAPI</li><li>YOLOv11</li><li>EasyOCR</li><li>SQLite</li><li>Raspberry Pi</li></ul>
+          <figure class="meter" aria-label="Illustration of digit detection on a meter">
+            <div class="face">
+              <span class="d" data-c="0">0</span><span class="d" data-c="4">4</span><span class="d" data-c="7">7</span><span class="d" data-c="2">2</span><span class="d r" data-c="9r">9</span>
+            </div>
+            <div class="out"><span><span lang="en">Reading</span><span lang="th">ค่าที่อ่านได้</span></span><b>04729</b></div>
+            <figcaption><span lang="en">How the model reads a meter: one box per digit, including digits caught mid-roll ("9r").</span><span lang="th">วิธีที่โมเดลอ่านมิเตอร์ กรอบหนึ่งกรอบต่อหนึ่งหลัก รวมถึงหลักที่กำลังหมุนค้าง ("9r")</span></figcaption>
+          </figure>
+            </article>
+            <div class="proj-shots">
+              <div class="shots-row main">
+                <a href="images/aot-meter-scan.jpg" target="_blank" rel="noopener"><img src="images/aot-meter-scan.jpg" alt="Batch scan of 14 meter photos with the reading detected for each one" loading="lazy"></a>
+              </div>
+              <div class="shots-row">
+                <a href="images/aot-meter-edit.jpg" target="_blank" rel="noopener"><img src="images/aot-meter-edit.jpg" alt="Checking one reading next to the meter photo before saving" loading="lazy"></a>
+                <a href="images/aot-meter-report.jpg" target="_blank" rel="noopener"><img src="images/aot-meter-report.jpg" alt="Saved readings for the month, ready to export to Excel" loading="lazy"></a>
+              </div>
+              <p class="shot-note"><span lang="en">Scan a batch of meter photos, check each reading against its photo, then save the month and export to Excel.</span><span lang="th">สแกนรูปมิเตอร์ทีละหลายรูป ตรวจค่าที่อ่านได้เทียบกับรูป แล้วบันทึกเป็นรายเดือนและ export Excel</span></p>
+            </div>
+          </div>
+          <div class="proj-row">
+            <article class="work-card">
+              <h4><span lang="en">Duty roster & overtime pay system</span><span lang="th">ระบบจัดตารางเวรและคำนวณค่าล่วงเวลา</span></h4>
+              <p>
+                <span lang="en">Generates a fair monthly roster for about 20 staff: weekdays and holidays split evenly, at least 3 days between shifts, seniority breaks ties. Pulls Thai public holidays automatically, calculates overtime pay and exports to Excel, with admin and staff logins.</span>
+                <span lang="th">จัดตารางเวรรายเดือนให้พนักงานประมาณ 20 คนอย่างยุติธรรม แบ่งวันธรรมดาและวันหยุดเท่ากัน เว้นระยะเข้าเวรอย่างน้อย 3 วัน และใช้ลำดับอาวุโสเมื่อแบ่งไม่ลงตัว ดึงวันหยุดราชการอัตโนมัติ คำนวณค่าล่วงเวลา export Excel และมีระบบล็อกอินแยกสิทธิ์ admin กับเจ้าหน้าที่</span>
+              </p>
+              <ul class="stack"><li>Python</li><li>Flask</li><li>Scheduling algorithm</li><li>bcrypt</li><li>Excel export</li></ul>
+            </article>
+            <div class="proj-shots">
+              <div class="shots-row stacked">
+                <a href="images/aot-roster.jpg" target="_blank" rel="noopener"><img src="images/aot-roster.jpg" alt="Generated monthly duty roster with weekends and holidays highlighted" loading="lazy"></a>
+                <a href="images/aot-overtime.jpg" target="_blank" rel="noopener"><img src="images/aot-overtime.jpg" alt="Overtime pay calculation screen with staff names blurred" loading="lazy"></a>
+              </div>
+              <p class="shot-note"><span lang="en">Generated roster (sample names) and the overtime pay screen. </span><span lang="th">ตารางเวรที่สุ่มได้ (ใช้รายชื่อตัวอย่าง) และหน้าคำนวณค่าล่วงเวลา </span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="job">
+        <p class="when"><span lang="en">May – Jul 2025</span><span lang="th">พ.ค. – ก.ค. 2025</span></p>
+        <h3><span lang="en">Software Engineering Assistant</span><span lang="th">ผู้ช่วยวิศวกรซอฟต์แวร์</span></h3>
+        <p class="org">ALL Tech</p>
+        <div class="job-grid">
+          <div class="work">
+            <article>
+              <h4>Smart Warehouse Logistics VR Simulator</h4>
+              <p>
+                <span lang="en">Co-developed a VR training tool in Unity that lets students practise warehouse operations before working in a real one. Also supported the team's hardware and software work. The project was later published at IEEE ECTI-DAMT 2026.</span>
+                <span lang="th">ร่วมพัฒนาเครื่องมือฝึกอบรมแบบ VR ด้วย Unity ให้ผู้เรียนฝึกงานในคลังสินค้าก่อนทำงานจริง และช่วยงานด้านฮาร์ดแวร์และซอฟต์แวร์ของทีม ภายหลังงานนี้ได้ตีพิมพ์ในงาน IEEE ECTI-DAMT 2026</span>
+              </p>
+              <ul class="stack"><li>Unity</li><li>Virtual Reality</li><li>C#</li></ul>
+            </article>
+          </div>
+          <figure class="photo-pair">
+            <img src="images/vr-warehouse-1.jpg" alt="Testing the VR warehouse simulator with a headset at ALL Tech" loading="lazy">
+            <img src="images/vr-warehouse-2.jpg" alt="Team members developing the VR simulator on laptops" loading="lazy">
+            <figcaption><span lang="en">Testing the simulator with the ALL Tech team.</span><span lang="th">ทดสอบ simulator กับทีม ALL Tech</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="research">
+  <div class="wrap">
+    <div class="head">
+      <h2><span lang="en">Research & talks</span><span lang="th">งานวิจัยและการนำเสนอ</span></h2>
+      <p><span lang="en">Both presented on stage, in English.</span><span lang="th">ขึ้นนำเสนอบนเวทีเป็นภาษาอังกฤษด้วยตัวเองทั้งสองงาน</span></p>
+    </div>
+    <div class="papers">
+      <article class="paper">
+        <p class="venue">ECTI-DAMT 2026<small><span lang="en">Chiang Mai · Feb 2026</span><span lang="th">เชียงใหม่ · ก.พ. 2026</span></small></p>
+        <div>
+          <h3>Smart Warehouse VR Simulator Development for Experiential Learning in Logistics</h3>
+          <p><span lang="en">Oral presentation. Built with the ALL Tech internship team.</span><span lang="th">นำเสนอแบบ oral พัฒนาร่วมกับทีมฝึกงาน ALL Tech</span></p>
+          <div class="talk-photos"><img src="images/talk-ecti.jpg" alt="Presenting the VR simulator paper at ECTI-DAMT 2026" loading="lazy"><img src="images/talk-ecti-group.jpg" alt="Group photo at ECTI-DAMT 2026 in Chiang Mai" loading="lazy"></div>
+        </div>
+        <a class="status pub" href="https://ieeexplore.ieee.org/document/11460102" target="_blank" rel="noopener"><span lang="en">Read on IEEE Xplore</span><span lang="th">อ่านบน IEEE Xplore</span></a>
+      </article>
+      <article class="paper">
+        <p class="venue">EEECS 2026<small><span lang="en">Osaka, Japan</span><span lang="th">โอซาก้า ญี่ปุ่น</span></small></p>
+        <div>
+          <h3>Integrating PDPA-Compliant Personal Data Management into a Rural School Digital Administration System</h3>
+          <p><span lang="en">Oral presentation. Research Assistant on the project.</span><span lang="th">นำเสนอแบบ oral ในฐานะผู้ช่วยวิจัยของโครงการ</span></p>
+          <div class="talk-photos"><img src="images/talk-eeecs.jpg" alt="Presenting at the podium at EEECS 2026 in Osaka" loading="lazy"></div>
+        </div>
+        <span class="status"><span lang="en">Proceedings pending</span><span lang="th">รอตีพิมพ์</span></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2><span lang="en">Projects</span><span lang="th">ผลงาน</span></h2>
+    </div>
+
+    <article class="feature">
+      <div class="shots">
+        <img class="s1" src="images/sandwich-home.jpg" alt="Sandwich Dek-Uan home page" loading="lazy">
+        <img class="s2" src="images/sandwich-order.jpg" alt="Build-your-sandwich order page with cart" loading="lazy">
+      </div>
+      <div class="body">
+        <p class="kind"><span lang="en">Freelance · live and taking orders</span><span lang="th">งานฟรีแลนซ์ · เปิดใช้งานจริง</span></p>
+        <h3><span lang="en">Sandwich Dek-Uan ordering site</span><span lang="th">เว็บสั่งแซนด์วิชเด็กอ้วน</span></h3>
+        <p><span lang="en">A one-page site where customers build their own sandwich and send the order straight to the shop's LINE Official Account.</span><span lang="th">เว็บหน้าเดียวที่ลูกค้าเลือกไส้แซนด์วิชเองได้ แล้วส่งออเดอร์เข้า LINE OA ของร้านได้ทันที</span></p>
+        <ul class="points">
+          <li><span lang="en">Live price and multi-item cart</span><span lang="th">คำนวณราคาทันที และสั่งได้หลายชิ้นในตะกร้าเดียว</span></li>
+          <li><span lang="en">Delivery fee by zone, rounds that open and close by time</span><span lang="th">ค่าส่งตามโซน รอบส่งเปิด-ปิดอัตโนมัติตามเวลา</span></li>
+          <li><span lang="en">Thai/English, mobile-first, auto-deploys from GitHub</span><span lang="th">ไทย/อังกฤษ ออกแบบเพื่อมือถือ deploy อัตโนมัติจาก GitHub</span></li>
+        </ul>
+        <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Cloudflare Workers</li></ul>
+        <div class="cta">
+          <a class="btn primary" href="https://sandwich-dekuan.apinanchai0411.workers.dev" target="_blank" rel="noopener"><span lang="en">Open live site</span><span lang="th">เปิดเว็บจริง</span></a>
+          <a class="btn" href="https://github.com/Apinanchai/Sandwich-dekuan" target="_blank" rel="noopener"><span lang="en">View code</span><span lang="th">ดูโค้ด</span></a>
+        </div>
+      </div>
+    </article>
+
+
+    <article class="app">
+      <div class="body">
+        <p class="kind"><span lang="en">Team project · project lead</span><span lang="th">โปรเจกต์กลุ่ม · หัวหน้าโปรเจกต์</span></p>
+        <h3><span lang="en">Dom-kitchen recipe app</span><span lang="th">แอปแชร์สูตรอาหาร ครัวเด็กหอ</span></h3>
+        <p><span lang="en">A recipe app for students cooking in dorm rooms: find dishes by the equipment you have and your budget, then save or share your own.</span><span lang="th">แอปสูตรอาหารสำหรับเด็กหอ ค้นหาเมนูตามอุปกรณ์ที่มีในห้องและงบประมาณ บันทึกเมนูที่ชอบ และแชร์สูตรของตัวเองได้</span></p>
+        <ul class="points">
+          <li><span lang="en">Filter by equipment (microwave, rice cooker) and price</span><span lang="th">กรองเมนูตามอุปกรณ์ เช่น ไมโครเวฟ หม้อหุงข้าว และตามราคา</span></li>
+          <li><span lang="en">Create, edit and publish recipes step by step</span><span lang="th">สร้าง แก้ไข และเผยแพร่สูตรทีละขั้น</span></li>
+          <li><span lang="en">Thai/English, light and dark themes, admin tools</span><span lang="th">ไทย/อังกฤษ โหมดสว่างและมืด และหน้าจัดการสำหรับแอดมิน</span></li>
+        </ul>
+        <ul class="stack"><li>Flutter</li><li>MySQL</li></ul>
+      </div>
+      <div class="phones">
+        <img src="images/dk-home.jpg" alt="Dom-kitchen home feed with equipment filters" loading="lazy">
+        <img src="images/dk-recipe.jpg" alt="Recipe detail screen" loading="lazy">
+        <img src="images/dk-dark.jpg" alt="Home feed in dark theme" loading="lazy">
+      </div>
+    </article>
+    <div class="more">
+      <article class="proj">
+        <img src="images/yourways-cover.jpg" alt="Your Ways game: the player outside the Your Way Company building at night" loading="lazy">
+        <div class="body">
+          <h3>Your Ways</h3>
+          <p><span lang="en">A 2.5D game where you choose your own life path. Team of 6 — I built the branching choice system and tested gameplay.</span><span lang="th">เกม 2.5D ที่ผู้เล่นเลือกเส้นทางชีวิตเอง ทำกับทีม 6 คน ผมรับผิดชอบระบบทางเลือกและทดสอบเกม</span></p>
+          <ul class="stack"><li>Unreal Engine 5</li></ul>
+        </div>
+      </article>
+      <div class="proj stackcol">
+        <div>
+          <h3><span lang="en">Robotics exchange, Japan</span><span lang="th">แลกเปลี่ยนด้านหุ่นยนต์ ญี่ปุ่น</span></h3>
+          <p><span lang="en">Represented the university and built a robot car that writes letters on command.</span><span lang="th">เป็นตัวแทนมหาวิทยาลัย สร้างรถหุ่นยนต์ที่เขียนตัวอักษรตามโจทย์</span></p>
+          <ul class="stack"><li>LEGO EV3</li></ul>
+        </div>
+        <div>
+          <h3><span lang="en">To-Do List web app</span><span lang="th">เว็บแอป To-Do List</span></h3>
+          <p><span lang="en">Task management web app.</span><span lang="th">เว็บแอปจัดการงาน</span></p>
+          <ul class="stack"><li>JavaScript</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="awards">
+  <div class="wrap">
+    <div class="head">
+      <h2><span lang="en">Awards & leadership</span><span lang="th">รางวัลและกิจกรรม</span></h2>
+    </div>
+    <div class="awards">
+      <article class="award">
+        <img src="images/techcamp-2025.jpg" alt="Team holding the 3rd prize board at Cybersecurity Tech Camp 2025" loading="lazy">
+        <div class="body">
+          <h3><span lang="en">3rd place, Cybersecurity Tech Camp 2025</span><span lang="th">รางวัลที่ 3 Cybersecurity Tech Camp 2025</span></h3>
+          <p><span lang="en">Pitching competition in Chiang Mai, 6 teams from universities across Northern Thailand. Organised by MOVACI, the U.S. Consulate General Chiang Mai and STEP, Chiang Mai University.</span><span lang="th">การแข่งขัน pitching ที่เชียงใหม่ จาก 6 ทีมตัวแทนมหาวิทยาลัยในภาคเหนือ จัดโดย MOVACI สถานกงสุลใหญ่สหรัฐฯ ณ เชียงใหม่ และ STEP มหาวิทยาลัยเชียงใหม่</span></p>
+        </div>
+      </article>
+      <article class="award">
+        <img src="images/robot-japan-2.jpg" alt="Receiving a certificate during the robotics exchange in Japan" loading="lazy">
+        <div class="body">
+          <h3><span lang="en">University representative, Japan</span><span lang="th">ตัวแทนมหาวิทยาลัย ไปแลกเปลี่ยนที่ญี่ปุ่น</span></h3>
+          <p><span lang="en">Selected to join a robotics knowledge exchange and build a robot car with Japanese students.</span><span lang="th">ได้รับเลือกไปแลกเปลี่ยนความรู้ด้านหุ่นยนต์ และสร้างรถหุ่นยนต์ร่วมกับนักศึกษาญี่ปุ่น</span></p>
+        </div>
+      </article>
+    </div>
+    <div class="lead-list">
+      <div>
+        <h3><span lang="en">Vice President, School of Applied Digital Technology Student Club (2026)</span><span lang="th">รองประธานสโมสรนักศึกษา สำนักวิชาเทคโนโลยีดิจิทัลประยุกต์ (2026)</span></h3>
+        <p><span lang="en">Organised the faculty sports festival, Baisri ceremony and inter-school flag competition, with 200–1,000 participants per event.</span><span lang="th">จัดงานกีฬาสีสำนักวิชา งานบายศรีสู่ขวัญ และกิจกรรมชิงธงแม่ฟ้า มีผู้เข้าร่วม 200–1,000 คนต่องาน</span></p>
+      </div>
+      <div>
+        <h3><span lang="en">Vice President, Computer Engineering Student Club (2025)</span><span lang="th">รองประธานสโมสรสาขาวิศวกรรมคอมพิวเตอร์ (2025)</span></h3>
+        <p><span lang="en">Organised the program's freshman welcome event.</span><span lang="th">จัดกิจกรรมรับน้องของสาขา</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="head"><h2><span lang="en">Skills</span><span lang="th">ทักษะ</span></h2></div>
+    <div class="skills">
+      <div><h3><span lang="en">Languages</span><span lang="th">ภาษาโปรแกรม</span></h3><ul><li>Python</li><li>JavaScript</li><li>Dart</li><li>C#, Java, C++</li><li>SQL</li></ul></div>
+      <div><h3><span lang="en">Web & mobile</span><span lang="th">เว็บและมือถือ</span></h3><ul><li>Flask, FastAPI</li><li>HTML, CSS</li><li>Flutter</li><li>MySQL, SQLite</li></ul></div>
+      <div><h3><span lang="en">AI & vision</span><span lang="th">AI และ Vision</span></h3><ul><li>YOLOv11 (Ultralytics)</li><li>Roboflow</li><li>EasyOCR</li><li><span lang="en">AI-assisted coding (Claude)</span><span lang="th">เขียนโค้ดร่วมกับ AI (Claude)</span></li></ul></div>
+      <div><h3><span lang="en">Tools</span><span lang="th">เครื่องมือ</span></h3><ul><li>Git, GitHub</li><li>Cloudflare, Vercel</li><li>Unity, Unreal Engine 5</li><li><span lang="en">Thai · English</span><span lang="th">ไทย · อังกฤษ</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="service">
+      <div>
+        <h2><span lang="en">Need a website for your business?</span><span lang="th">อยากมีเว็บไซต์ให้ธุรกิจของคุณ?</span></h2>
+        <p><span lang="en">I build landing pages and small business websites that work well on phones and connect to the tools you already use, like LINE.</span><span lang="th">ผมรับทำ Landing Page และเว็บไซต์ธุรกิจขนาดเล็ก ใช้งานบนมือถือได้ดี และเชื่อมกับช่องทางที่ร้านใช้อยู่แล้ว เช่น LINE OA</span></p>
+        <div class="cta"><a class="btn primary" href="https://line.me/ti/p/~chanan0411" target="_blank" rel="noopener"><span lang="en">Chat on LINE</span><span lang="th">ทักคุยทาง LINE</span></a></div>
+      </div>
+      <ul>
+        <li><span lang="en">One-page landing page with contact or order buttons</span><span lang="th">Landing Page หน้าเดียว พร้อมปุ่มติดต่อหรือสั่งซื้อ</span></li>
+        <li><span lang="en">Thai and English versions</span><span lang="th">มีทั้งภาษาไทยและอังกฤษ</span></li>
+        <li><span lang="en">Domain and hosting set up for you</span><span lang="th">ตั้งค่าโดเมนและโฮสติ้งให้ครบ</span></li>
+        <li><span lang="en">You own the site and every account</span><span lang="th">ร้านเป็นเจ้าของเว็บและทุกบัญชี</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2><span lang="en">Looking for a summer 2027 internship.</span><span lang="th">กำลังหาที่ฝึกงานช่วงซัมเมอร์ 2027</span></h2>
+    <div class="links">
+      <a href="mailto:Apinanchai0411@gmail.com"><small>Email</small><b>Apinanchai0411@gmail.com</b></a>
+      <a href="https://www.linkedin.com/in/apinanchai" target="_blank" rel="noopener"><small>LinkedIn</small><b>in/apinanchai</b></a>
+      <a href="https://github.com/Apinanchai" target="_blank" rel="noopener"><small>GitHub</small><b>Apinanchai</b></a>
+      <a href="https://line.me/ti/p/~chanan0411" target="_blank" rel="noopener"><small>LINE</small><b>chanan0411</b></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Apinanchai Yooyativong · Chiang Rai, Thailand</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='portfolio-lang';
+  function set(l){
+    root.setAttribute('data-lang',l); root.setAttribute('lang',l);
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+  var nav=(navigator.language||'en').toLowerCase();
+  set(saved||(nav.indexOf('th')===0?'th':'en'));
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)});});
+})();
+</script>
+</body>
+</html>
